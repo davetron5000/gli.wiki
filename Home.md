@@ -1,4 +1,4 @@
-# GLI: Git Like Interface
+# Intro
 
 GLI lets you create command-suite (i.e. git-like) style applications in Ruby very easily.
 
@@ -45,4 +45,7 @@ The scaffold project that was created in `./my_proj` comes with:
 * Rakefile that can generate RDoc, package your Gem, and run tests
 * A `Gemfile` suitable for use with Bundler to manage development-time dependencies
 
+## More
+
+* [[Changelog]]
 
