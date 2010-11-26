@@ -2,11 +2,13 @@
 
 GLI lets you create command-suite (i.e. git-like) style applications in Ruby very easily.
 
-## Use
+## Install
 
 Install if you need to:
 
     > gem install gli
+
+## Use
 
 The simplest way to get started is to create a scaffold project
 
