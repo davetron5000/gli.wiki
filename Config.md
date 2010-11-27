@@ -32,6 +32,8 @@ When you run
 
 GLI will create the configuration file such that the *next* time you run `todo`, the values for `-u`, `--password`, and `--username` will be defaulted to the values you specified when you ran `initconfig`
 
+The location of the file depends on the value you give it.  If it starts with a `/`, that will be treated as the absolute path to the configuration file.  If not, the file will be located in the user's home directory based on the value of `Etc.getpwuid.dir`.
+
 ## Option Value Precedence
 
 The search order for the value of a particular flag then becomes:
