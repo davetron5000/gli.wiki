@@ -50,5 +50,5 @@ The scaffold project that was created in `./my_proj` comes with:
 ## More
 
 * [[Changelog]]
-* [[Configuration Files]]
+* [[Config]]
 
