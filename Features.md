@@ -9,3 +9,5 @@ GLI provides many features to make a command-suite style application very easy.
 * Automatically generates RDoc of your application's UI.  See [[RDoc]].
 * Works on Ruby 1.8.7 and 1.9.2.  See [[Platforms]].
 * Pre and Post hooks, as well as custom error handling.  See [[Hooks]].
+
+GLI is currently [[missing a few things|WhatsMissing]].  If you'd like to help, [[you can|Contributing]].

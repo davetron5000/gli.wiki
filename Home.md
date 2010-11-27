@@ -47,7 +47,7 @@ The scaffold project that was created in `./my_proj` comes with:
 * Rakefile that can generate RDoc, package your Gem, and run tests
 * A `Gemfile` suitable for use with Bundler to manage development-time dependencies
 
-See [[Features]] for a longer list of GLI's features.
+See [[Features]] for a longer list of GLI's features.  Also, see an [[Example]] of a gli program.
 
 ## More
 
@@ -55,3 +55,5 @@ See [[Features]] for a longer list of GLI's features.
 * [[Changelog]] - What's new in each version
 * [[Contributing]] - How to contribute patches
 * [[Developing]] - How to set up your development environment for GLI
+* [[RubyDoc|http://davetron5000.github.com/gli]]
+* [[Source|http://www.github.com/davetron5000/gli]]
