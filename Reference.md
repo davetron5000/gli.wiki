@@ -93,6 +93,16 @@ Declare a switch, which is a command-line switch taking no argument that indicat
     desc 'Dry-run, don't change the disk'
     switch [:n,'dry-run',:dryrun]
 
+## use_openstruct
+
+By default, GLI passes `global_options` and `options` to command `action` blocks, `pre` blocks, and `post` blocks as `Hash`es.  If you'd like to receive them as an `OpenStruct`:
+
+    use_openstruct true
+
+The arguments passed to your blocks are actually a subclass of `OpenStruct` that provides `[]` and `[]=` access to make them hash-like.
+
+_(Note that previous versions of GLI passed the `OpenStruct` by default; this created complication and confusion, since `OpenStruct` doesn't conform to the `Hash` interface)_
+
 ## version
 
 Indicate the verison of your application/library.  This is used by the default `help` command to allow users to see the version of your application.  The value provided by the scaffolding should be sufficient, but you can change it here if you prefer another way of managing your application's version.
