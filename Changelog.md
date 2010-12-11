@@ -1,27 +1,22 @@
-# Changelog
+(in /Users/davec/Projects/gli)
+## v1.2.2 - Dec 11 2010
 
-## 1.2.2 - 12/11/2010
+* Changed uses of `map(&:symbol)` to older form, since this doesn't work on 100% of Ruby 1.8.7s.
 
-* Changed uses of <code>map(&:symbol)</code> to older form, since this doesn't work on 100% of Ruby 1.8.7s.                                                                                                                        
+## v1.2.1 - Nov 26 2010
 
+* Changed default data structure of options *back* to a `Hash`.  If you want to use the `OpenStruct` subclass `Options`, simply put `use_openstruct true` in your command line definition.
 
-## 1.2.1 - 11/26/2010
-
-* Changed default data structure of options *back* to a <tt>Hash</tt>.  If you want to use the <tt>OpenStruct</tt> subclass <tt>Options</tt>, simply put <tt>use_openstruct true</tt> in your command line definition.
-
-## 1.2.0 - 11/26/2010
+## v1.2.0 - Nov 26 2010
 
 * Added ability to use `help` command to list commands suitable for creating bash completion script
-* <code>options</code> and <code>global_options</code> will now contain values for all aliases of each flag and switch, so if you created a flag with <code>flag [:f,:flag]</code> and the user specifies <code>-f foo</code> on the command line, both <code>options[:f]</code> and <code>options[:flag]</code> will have the value <code>foo</code>.  Same behavior for <code>--flag=foo</code>.
-* You may now no-longer use names that have already been used.  So if you declare a switch <code>switch :foo</code> and then later declare a flag <code>flag [:f,:foo]</code>, you get an <code>ArgumentError</code>. This is only checked within relevant scope, so you can still use the same option names between commands, and you can still have the same option name once in global and once in command scope.  This is really a bugfix as the behavior of GLI was not clear before.
-* <tt>long_desc</tt> now shows up in generated rdoc for flags and switches
-* Scaffoling now generates a usable <code>Gemfile</code> for bundler
-* More direct support for version numbers in GLI-managed apps
+    * `options` and `global_options` will now contain values for all aliases of each flag and switch, so if you created a flag with `flag [:f,:flag]` and the user specifies `-f foo` on the command line, both `options[:f]` and `options[:flag]` will have the value `foo`.  Same behavior for `--flag=foo`.
+    * You may now no-longer use names that have already been used.  So if you declare a switch `switch :foo` and then later declare a flag `flag [:f,:foo]`, you get an `ArgumentError`. This is only checked within relevant scope, so you can still use the same option names between commands, and you can still have the same option name once in global and once in command scope.  This is really a bugfix as the behavior of GLI was not clear before.
+    * `long_desc` now shows up in generated rdoc for flags and switches
+    * Scaffoling now generates a usable `Gemfile` for bundler
+    * More direct support for version numbers in GLI-managed apps
 
-## 1.1.3 - 10/24/2010
+## v1.1.3 - Oct 24 2010
 
-* Changed the way we locate <code>__FILE__</code>'s directory; if it's a symlink it would've have worked.  Required adding <code>:realpath</code> method to <code>File</code> for pre 1.9.2 rubies
+Changed the way we locate `FILE`'s directory; if it's a symlink it would've have worked. Required adding `:realpath` method to `File` for pre 1.9.2 rubies
 
-## 0.0 - 1.1.2
-
-No changelog tracking was done for these versions :(
