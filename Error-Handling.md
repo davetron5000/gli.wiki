@@ -23,3 +23,17 @@ The exit status is implemented as a return value from `GLI.run`.  This means tha
 to this:
 
     exit GLI.run(ARGV)
+
+## Debugging installed GLI applications
+
+Unless you have overridden the `on_error` [[hook|Hooks]], GLI will not make the backtrace of any exceptions caught available.  To cause GLI to print it, set the environment variable 'GLI_DEBUG' to 'true'.
+
+
+    $ bin/gli foo
+    error: Unknown command 'foo'
+    $ env GLI_DEBUG=true bin/gli foo
+    error: Unknown command 'foo'
+    /Users/davec/Projects/gli/lib/gli.rb:305:in `parse_options_helper': Unknown command 'foo' (GLI::BadCommandLine)
+    	from /Users/davec/Projects/gli/lib/gli.rb:244:in `parse_options'
+    	from /Users/davec/Projects/gli/lib/gli.rb:139:in `run'
+    	from bin/gli:70
