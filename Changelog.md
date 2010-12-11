@@ -1,4 +1,3 @@
-(in /Users/davec/Projects/gli)
 ## v1.2.2 - Dec 11 2010
 
 * Changed uses of `map(&:symbol)` to older form, since this doesn't work on 100% of Ruby 1.8.7s.
