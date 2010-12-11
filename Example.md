@@ -84,7 +84,7 @@ You can also specify some global code to run before, after and on errors:
       # return false # this would skip standard error handling code
     end
 
-Now, we run the program using the arguments the user provided on the command line.  Note that we exit with whatever GLI's `run` routine returns.  This allows our program to exit nonzero if something went wrong.  See [[ErrorHandling]] for more info.
+Now, we run the program using the arguments the user provided on the command line.  Note that we exit with whatever GLI's `run` routine returns.  This allows our program to exit nonzero if something went wrong.  See [[Error Handling]] for more info.
 
     exit run(ARGV)
 
