@@ -1,5 +1,3 @@
-_This isn't available yet_
-
 You don't need to do anything special to message the user about errors (though it's polite to use the standard error when doing so).  If you need to exit immediately due to an unrecoverable error, simply raise an exception; GLI will display the exception message to the user, but *not* the backtrace.  In general, this is what you want and should work fine.
 
 GLI will exit zero if no exception was raised.  GLI will exit nonzero as follows:
