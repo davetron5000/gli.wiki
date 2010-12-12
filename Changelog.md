@@ -5,7 +5,7 @@
 * GLI now uses an environment variable to allow for debugging caught exceptions
 * GLI now uses the width of the terminal for displaying help messages, not just hard-coding 80
 
- ## v1.2.2 - Dec 11 2010
+## v1.2.2 - Dec 11 2010
 * Changed uses of `map(&:symbol)` to older form, since this doesn't work on 100% of Ruby 1.8.7s.
 
 ## v1.2.1 - Nov 26 2010
