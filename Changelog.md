@@ -1,4 +1,15 @@
+## v1.2.5 - Dec 12 2010
+
+* Corrected gemspec to include all the files
+* Fixed issue with Ruby 1.9 `case` statement
+
+## v1.2.4 - Dec 12 2010
+
+**This version is broken, as it doesn't include ONE file in the `.gem`**
+
 ## v1.2.3 - Dec 12 2010
+
+**This version is broken, as it doesn't include two files in the `.gem`, and is not compatible with Ruby 1.9**
 
 * *new* GLI apps will exit nonzero on errors (see [[Error Handling]])
 * Support for custom exit codes
