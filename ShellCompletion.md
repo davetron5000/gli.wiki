@@ -2,6 +2,7 @@
 
 The `help` command takes an optional switch, `-c`, that will list all the commands (including aliases) in sorted order suitable for use in a bash completion script.  When `-c` is specified, the argument can be a partial command, and `help` will only list the commands matching.  Put this in your `.bashrc`:
 
+```bash
     complete -F get_myapp_targets myapp
     function get_myapp_targets() 
     {
@@ -11,6 +12,7 @@ The `help` command takes an optional switch, `-c`, that will list all the comman
             COMPREPLY=(`myapp help -c $2`)
         fi
     }
+```
 
 Now, suppose your app takes the commands `list`, `ls`, `rm`, `add`, and `init`:
 
