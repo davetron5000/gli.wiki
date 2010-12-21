@@ -48,6 +48,7 @@ _Note that since there is no way to switch *off* switches, setting them to defau
 
 The configuration file format is YAML-based and can be edited easily in a text editor.  Note that `initconfig` creates a blank area for each command to your application, and you can customize defaults for those commands as well.
 
+```yaml
     --- 
     # Global options are here
     :f: foo
@@ -62,6 +63,7 @@ The configuration file format is YAML-based and can be edited easily in a text e
       :gonow: 
         :g: foobar
         :f: barfoo
+```
 
 ## Application Design
 
