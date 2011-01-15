@@ -29,6 +29,7 @@ If you need some very sophisticated error reporting and message codes, peppering
         super(-5,message)
       end
     end
+```
 
 
 ## Migrating older GLI-powered applications
