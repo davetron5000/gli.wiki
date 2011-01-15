@@ -18,7 +18,7 @@ In both cases, the message will be displayed to the user as if you raised any ot
 
 If you need some very sophisticated error reporting and message codes, peppering your code with `exit_now!` might lead to a mess.  In this case,  you would use `CustomExit` as a base class for your exceptions:
 
-    ```ruby
+```ruby
     class NoNetworkConnection < CustomExit
       def initialize
         super(-4,"No network connection was available")
