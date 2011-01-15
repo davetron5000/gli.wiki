@@ -14,6 +14,22 @@ To skip GLI's exit status handling, instead of just raising an exception, do one
 
 In both cases, the message will be displayed to the user as if you raised any other exception, and GLI will cause your program to exit with the status code provided.
 
+### What's the point of `CustomExit`?
+
+If you need some very sophisticated error reporting and message codes, peppering your code with `exit_now!` might lead to a mess.  In this case,  you would use `CustomExit` as a base class for your exceptions:
+
+    class NoNetworkConnection < CustomExit
+      def initialize
+        super(-4,"No network connection was available")
+      end
+    end
+    class BadInput < CustomExit
+      def initialize(message)
+        super(-5,message)
+      end
+    end
+
+
 ## Migrating older GLI-powered applications
 
 The exit status is implemented as a return value from `GLI.run`.  This means that your existing application will need to exit with the return value.  In other words change this:
