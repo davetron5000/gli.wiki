@@ -28,7 +28,7 @@ The post hook is called after your command runs, assuming there has been no erro
 ```
 ## Error Hook
 
-Your commands should simply raise exceptions if anything went wrong and you wish to halt program execution.  The Error hook is called in these cases.  The error hook is also called at any other part of the application lifecycle, so the parsed command line options may not be available.  All that is given to the block is the exception that triggered the error:
+Your commands should [[simply raise exceptions|Error-Handling]] if anything went wrong and you wish to halt program execution.  The Error hook is called in these cases.  The error hook is also called at any other part of the application lifecycle, so the parsed command line options may not be available.  All that is given to the block is the exception that triggered the error:
 
 ```ruby
     on_error do |ex|
