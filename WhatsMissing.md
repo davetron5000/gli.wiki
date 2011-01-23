@@ -10,3 +10,5 @@ Other than that, GLI currently is lacking the following features:
 * A way to have repeated flags turn into an array or other type-transforming things
 
 These have been low on my priority list, because I haven't needed them, but I may get to them someday.
+
+See what I'm thinking for [[GLI 2.0]]
