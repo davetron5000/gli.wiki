@@ -1,5 +1,7 @@
 # Intro
 
+[[logo.png|alt=GLI Logo]]
+
 GLI lets you create command-suite (i.e. git-like) style applications in Ruby very easily.
 
 ## Install
