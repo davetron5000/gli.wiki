@@ -15,7 +15,7 @@ The more command suite interfaces I look at, the more it seems like this is goin
 
 Issue: [#18][issue18]
 
-After watching a few people use GLI-based apps for the first time, it's clear that some expect a command like `gli init foo bar --notest` to work (currently GLI would require `gli init --notest foo bar).  I, myself, have attempted this before.  What's not clear to me is exactly how this will work; for example, do the options specified *after* the arguments apply to the command, or globally?
+After watching a few people use GLI-based apps for the first time, it's clear that some expect a command like `gli init foo bar --notest` to work (currently GLI would require `gli init --notest foo bar`).  I, myself, have attempted this before.  What's not clear to me is exactly how this will work; for example, do the options specified *after* the arguments apply to the command, or globally?
 
 ## Infrastructure Changes
 
