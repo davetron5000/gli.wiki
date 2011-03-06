@@ -31,6 +31,55 @@ Issue: [#30][issue30]
 
 I've made enough mistakes in adding features that passed all existing tests, with 100% coverage, but the CLI didn't work right.  There needs to be a better test infrastructure, possibly based on [aruba][aruba], and possibly including a more sophisticated GLI-powered app to run tests against than the `gli` application itself.
 
+## DSL improvements
+
+While I'm mucking around, the DSL could possibly be improved to a) make it even more terse and b) facilitate testing.
+
+The idea is that the *only* code inside the `bin` file would be GLI DSL code to specify the command line interface.  Currently, it's common to have a lot of "business logic" code inside the `c.action` block.  This makes  it hard to test unless the developer takes extra care to abstract it.  
+
+Consider this alternative syntax for GLI's `init` command:
+
+```ruby
+desc 'Create a new GLI-based project'
+long_desc <<EOS
+This will create a scaffold command line project that uses GLI
+for command line processing.  Specifically, this will create
+an executable ready to go, as well as a lib and test directory, all
+inside the directory named for your project
+EOS
+arg_name 'project_name [command[ command]*]'
+command [:init,:scaffold] do |c|    
+  c.switch :e,:ext => 'Create an ext dir'
+  c.switch :notest => 'Do not create a test dir'
+  c.switch :force => 'Overwrite/ignore existing files and directories'
+  c.action ScaffoldAction
+end
+
+# Then, in lib/scaffold.rb
+class ScaffoldAction < GLI::Action
+  def execute
+    raise 'You must specify the name of your project' if args.length < 1
+    # scaffold creating code goes here
+  end
+end
+```
+
+This would imply a new base class, `GLI::Action` that provides more direct access to the arguments and options, rather than having a block that takes 4 parameters.
+
+Further, this would afford some testing support to allow actions to be tested without having to run the actual command:
+
+```ruby
+class ScaffoldTest < GLI::TestCase
+  def test_scaffold
+    run(:global => {:root => '/tmp'},
+        :command => {:ext => true},
+        :args => ['my_project','list']) do 
+      # exec has been called inside this block
+    end
+  end
+end
+```
+
 [issue18]: https://github.com/davetron5000/gli/issues#issue/18
 [issue22]: https://github.com/davetron5000/gli/issues#issue/22
 [issue32]: https://github.com/davetron5000/gli/issues#issue/32
