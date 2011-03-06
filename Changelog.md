@@ -1,3 +1,12 @@
+## v1.2.6 - Mar 6 2011
+   
+* Help output now makes distinction between global and command options
+* Error messages on bad invocations now give you a clue as to where to look (e.g. use 'gli help' for list of commands)
+* Using `gemspec` and `add_development_dependency` instead of putting gems in the Gemfile
+* Massive overhaul of rubydoc; everything's consistent, up to date, and usable now
+* Created the all-important cheatsheet
+* Refactored some nasty methods
+
 ## v1.2.5 - Dec 12 2010
 
 * Corrected gemspec to include all the files
