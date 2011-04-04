@@ -31,7 +31,7 @@ The following sets a config file for your program.  The config file can be used 
 The following describes a command line switch "-n" that is global to all commands and specified before the command name on the command line.
 
 ```ruby
-    desc 'Dry run; don\'t change the disk'
+    desc 'Dry run; do not change the disk'
     switch :n
 ```
 
