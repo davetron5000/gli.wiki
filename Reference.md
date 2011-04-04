@@ -98,9 +98,21 @@ Declare an error handling routine that will be called if any command (or other G
 
 Declare code to run after every command that didn't experience an error.  This is not available inside a command block.  This takes a block that will receive four arguments: the global argument hash (as in `action`), the command (instance of Command), the command-specific options (as in `action`, and the parsed command line arguments (as in `action`). See [[Hooks]].
 
+## program_desc
+
+A short description what of your program does, to include as the first part of the help statement.
+
 ## pre
 
 Declare code to run before every command.  This is not available inside a command block.  This takes a block that will receive four arguments: the global argument hash (as in `action`), the command (instance of Command), the command-specific options (as in `action`, and the parsed command line arguments (as in `action`).  If this block evaluates to false, the command will not be executed and the program will stop.  See [[Hooks]].
+
+## skips_post
+
+Use this (doesn't take arguments) to indicate that, when the user issues the command following, the post block should not be called after the command executes.
+
+## skips_pre
+
+Use this (doesn't take arguments) to indicate that, when the user issues the command following, the pre block should not be called before the command executes.  As an example, the builtin `help` command skips the pre block
 
 ## switch
 

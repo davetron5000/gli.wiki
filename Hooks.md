@@ -17,6 +17,12 @@ Once the command line arguments are parsed, the pre hook, if included, will be c
 
 If the block evaluates to false, the program will stop and the command requested will not be executed.
 
+### Skpping the pre block
+
+You can configure certain commands that, if issued by the user, will skip the pre block entirely.  To do this, use `skips_pre` before the command.
+
+_The help command skips the pre block by default.  This wasn't always the case and if you really want the help command to run the pre block, call `GLI::DefaultHelpCommand.skips_pre=false` somewhere before GLI runs._
+
 ## Post Hook
 
 The post hook is called after your command runs, assuming there has been no error.  The post hook is given the same arguments as the pre hook.  This is useful if you need to close any open resources your application might've opened up or do any other genreal cleanup.
@@ -26,6 +32,13 @@ The post hook is called after your command runs, assuming there has been no erro
       # Cleanup code here
     end
 ```
+
+### Skpping the post block
+
+You can configure certain commands that, if issued by the user, will skip the post block entirely.  To do this, use `skips_post` before the command.
+
+_The help command skips the post block by default.  This wasn't always the case and if you really want the help command to run the post block, call `GLI::DefaultHelpCommand.skips_post=false` somewhere before GLI runs._
+
 ## Error Hook
 
 Your commands should [[simply raise exceptions|Error-Handling]] if anything went wrong and you wish to halt program execution.  The Error hook is called in these cases.  The error hook is also called at any other part of the application lifecycle, so the parsed command line options may not be available.  All that is given to the block is the exception that triggered the error:

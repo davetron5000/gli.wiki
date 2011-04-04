@@ -14,16 +14,12 @@ The following sets you up to use the DSL that GLI defines:
     include GLI
 ```
 
-The following sets the version of your application for exposure in the default `help` subcommand (the VERSION constant was created by the scaffolding):
+The following includes a description of the application as well as sets the version of your application for exposure in the default `help` subcommand (the VERSION constant was created by the scaffolding):
 
 ```ruby
+    program_desc 'Support program for bostrapping GLI-based programs'
+
     version GLI::VERSION
-```
-
-The following sets a description of your program.  This can be as long as you want.
-
-```ruby
-    program_description 'Support program for bootstrapping GLI-based programs'
 ```
 
 The following sets a config file for your program.  The config file can be used to store default values for command line options and command-specific options on a per-user (or per-site) basis.  The format is YAML-based.  Using an absolute path will result in the configuraiton file being located there.  Without an absolute path, the file will be located relative to the current user's home directory (which is what is being done here).
