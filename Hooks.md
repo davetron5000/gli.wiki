@@ -19,7 +19,16 @@ If the block evaluates to false, the program will stop and the command requested
 
 ### Skpping the pre block
 
-You can configure certain commands that, if issued by the user, will skip the pre block entirely.  To do this, use `skips_pre` before the command.
+You can configure certain commands that, if issued by the user, will skip the pre block entirely.  To do this, use `skips_pre` before the command:
+
+```ruby
+    desc 'Show what's in our local cache'
+    skips_pre
+    command [:lc,:local-cache] do |c|
+      # ..
+    end
+
+This is useful if you have complex setup in your `pre` block, but there are certain commands that either don't need or might not work if attempted.
 
 _The help command skips the pre block by default.  This wasn't always the case and if you really want the help command to run the pre block, call `GLI::DefaultHelpCommand.skips_pre=false` somewhere before GLI runs._
 
