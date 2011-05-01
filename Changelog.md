@@ -1,3 +1,13 @@
+## v1.3.0 - May 1 2011
+
+* Help now shows the default values based on what's in the configuration (closed [#10](https://github.com/davetron5000/gli/issues/10))
+* Fixed bug where options specified in config cannot be overridden on the command line (closed [#43](https://github.com/davetron5000/gli/issues/43))
+* Scaffolded apps no longer require a 1.8.7-only test class (closed [#42](https://github.com/davetron5000/gli/issues/42))
+* You can now skip pre and post blocks per command (see [[Hooks]] for more)
+* You can specify a program description and it shows up in the help (closed [#40](https://github.com/davetron5000/gli/issues/40))
+* JRuby support (i.e. just made sure it actually works on JRuby)
+* Test coverage of the `gli` command *and* a basic scaffolded site (closed [#30](https://github.com/davetron5000/gli/issues/30))
+
 ## v1.2.6 - Mar 6 2011
    
 * Help output now makes distinction between global and command options
