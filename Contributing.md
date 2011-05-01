@@ -5,7 +5,8 @@ Contributions are welcome as long as they are part of my vision for GLI (or can 
 1. Fork my Repository
 2. Create a branch off of master
 3. Make your changes:
-   * Please include tests
+   * Please include tests and watch out for reek and roodi; i.e. keep your code clean
+   * If you make changes to the gli executable or the scaffolding, please update the cucumber features
    * Please rubydoc any new methods and update the rubydoc to methods you change in the following format:
           # Short description
           #
