@@ -1,3 +1,11 @@
+## v1.3.1 - Jun 26 2011
+
+_Thanks to [gnufied](https://github.com/gnufied) for the patches!_
+
+* Use `/usr/bin/env` instead of `/usr/bin/ruby` in `gli` and scaffolded apps
+* Allow flags to appear *after* arguments
+* `Gemfile.lock` no longer tracked in git, per best practices
+
 ## v1.3.0 - May 1 2011
 
 * Help now shows the default values based on what's in the configuration (closed [#10](https://github.com/davetron5000/gli/issues/10))
