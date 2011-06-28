@@ -23,12 +23,6 @@ Issue: [#32][issue32]
 
 This would standardize the parsing and possibly change what syntax is accepted; I didn't understand `OptionParser` at the time I created GLI, but I think using it is not only possible, but desired
 
-### Better Testing for the CLI
-
-Issue: [#30][issue30]
-
-I've made enough mistakes in adding features that passed all existing tests, with 100% coverage, but the CLI didn't work right.  There needs to be a better test infrastructure, possibly based on [aruba][aruba], and possibly including a more sophisticated GLI-powered app to run tests against than the `gli` application itself.
-
 ## DSL improvements
 
 While I'm mucking around, the DSL could possibly be improved to a) make it even more terse and b) facilitate testing.
