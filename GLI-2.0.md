@@ -11,11 +11,9 @@ Issue: [#22][issue22]
 The more command suite interfaces I look at, the more it seems like this is going to be useful.  This lets us create commands like `git remote` that take subcommands.  I'm not 100% sure what the DSL syntax would be like, nor am I sure how the options might apply (e.g. does each subcommand have options, or are they all part of the main command?)
 
 
-### Allow flexibility with where flags/switches go
+### Get all the magic that `OptionParser` brings
 
-Issue: [#18][issue18]
-
-After watching a few people use GLI-based apps for the first time, it's clear that some expect a command like `gli init foo bar --notest` to work (currently GLI would require `gli init --notest foo bar`).  I, myself, have attempted this before.  What's not clear to me is exactly how this will work; for example, do the options specified *after* the arguments apply to the command, or globally?
+`OptionParser` can do a lot of cool stuff, such as negating switches, type conversions, and basic validations.
 
 ## Infrastructure Changes
 
