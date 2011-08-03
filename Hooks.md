@@ -22,7 +22,7 @@ If the block evaluates to false, the program will stop and the command requested
 You can configure certain commands that, if issued by the user, will skip the pre block entirely.  To do this, use `skips_pre` before the command:
 
 ```ruby
-    desc 'Show what's in our local cache'
+    desc "Show what's in our local cache"
     skips_pre
     command [:lc,:local-cache] do |c|
       # ..
