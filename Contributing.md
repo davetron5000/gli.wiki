@@ -8,6 +8,7 @@ Contributions are welcome as long as they are part of my vision for GLI (or can 
    * Please include tests and watch out for reek and roodi; i.e. keep your code clean
    * If you make changes to the gli executable or the scaffolding, please update the cucumber features
    * Please rubydoc any new methods and update the rubydoc to methods you change in the following format:
+```ruby
           # Short description
           #
           # Longer description if needed
@@ -16,6 +17,7 @@ Contributions are welcome as long as they are part of my vision for GLI (or can 
           # +args+:: please state the TYPE of every arg
           #
           # Returns goes here, please state the TYPE of what's returned, if anything
+```
    * Use <code># :nodoc:</code> for methods that a _user_ of GLI should not call (but still please do document all methods)
 4. Make sure your branch will merge with my master (or just rebase your branch from my master)
 5. Create a pull request explaining your change
