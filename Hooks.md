@@ -27,6 +27,7 @@ You can configure certain commands that, if issued by the user, will skip the pr
     command [:lc,:local-cache] do |c|
       # ..
     end
+```
 
 This is useful if you have complex setup in your `pre` block, but there are certain commands that either don't need or might not work if attempted.
 
