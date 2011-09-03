@@ -1,3 +1,11 @@
+## v1.3.2 - Sep 3, 2011
+
+* Fix bug with word-wrapping help text ( See [#51](https://github.com/davetron5000/gli/issues/51), thanks [babysnakes](https://github.com/babysnakes)!)
+* Fix bug where omitting all `desc` calls results in no documentation (closed [#48](https://github.com/davetron5000/gli/issues/48))
+* Get the home directory in a more x-platform way (closed [#47](https://github.com/davetron5000/gli/issues/47))
+* Added simplecov for 1.9.2 code coverage
+* Some other fixes to make dev tools compatible with various rubies
+
 ## v1.3.1 - Jun 26 2011
 
 _Thanks to [gnufied](https://github.com/gnufied) for the patches!_
