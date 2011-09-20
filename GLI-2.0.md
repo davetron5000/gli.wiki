@@ -72,8 +72,19 @@ class ScaffoldTest < GLI::TestCase
 end
 ```
 
+## Integrate with `methadone`
+
+GLI should require [methadone][methadone] to gain access to the feautres it will have, as well as the testing stuff provided.
+
+## Getting there
+
+1. *Refactor to `OptionParser`* -  `OptionParser` does a superset of what we do, so we should be able to refactor to this without any changes or new features
+2. *Sort out subcommands* - This will have a major impact on the DSL, and is probably the most useful new feature to add.  This should bring the CLI GLI can consume to parity with Thor.
+3. *DSL Improvements* - based on the subcommand stuff, and the new-found power of `OptionParser`, the DSL should be enhancable to enable these things
+
 [issue18]: https://github.com/davetron5000/gli/issues#issue/18
 [issue22]: https://github.com/davetron5000/gli/issues#issue/22
 [issue32]: https://github.com/davetron5000/gli/issues#issue/32
 [issue30]: https://github.com/davetron5000/gli/issues#issue/30
+[methadone]: https://github.com/davetron5000/methadone
 [aruba]: https://github.com/aslakhellesoy/aruba
