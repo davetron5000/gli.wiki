@@ -1,3 +1,8 @@
+## v1.3.4 - October 9, 2011
+
+* 1.9.3 support
+* Stop futzing with the load path in `gli` and in generated code
+
 ## v1.3.2 - Sep 3, 2011
 
 * Fix bug with word-wrapping help text ( See [#51](https://github.com/davetron5000/gli/issues/51), thanks [babysnakes](https://github.com/babysnakes)!)
