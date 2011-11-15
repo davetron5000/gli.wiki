@@ -1,3 +1,11 @@
+## v1.3.6 - November, 14, 2011
+
+* Fixes #57 by removing the `-R` from the rdoc call in the gemspec
+
+## v1.3.5 - October 26, 2011
+
+* Added back the load path stuff I removed in 1.3.4, since it was causing problems running locally.  Need a better solution and/or wait for GLI 2
+
 ## v1.3.4 - October 9, 2011
 
 * 1.9.3 support
