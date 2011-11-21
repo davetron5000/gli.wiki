@@ -1,4 +1,8 @@
-## v1.3.6 - November, 14, 2011
+## v1.3.7 - November 21, 2011
+
+* File permissions on created config files set more strictly, (see #58), thanks @bemurphy!)
+
+## v1.3.6 - November 14, 2011
 
 * Fixes #57 by removing the `-R` from the rdoc call in the gemspec
 
