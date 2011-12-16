@@ -119,7 +119,7 @@ Use this (doesn't take arguments) to indicate that, when the user issues the com
 Declare a switch, which is a command-line switch taking no argument that indicates a boolean "true" when specified on the command line.  This takes either a symbol, String or array of symbols/Strings.  The first symbol declared is used in your program to determine if the switch was set.  This can be used at the global level or inside a command block on the command object.
 
 ```ruby
-    desc 'Dry-run, don't change the disk'
+    desc 'Dry-run, don''t change the disk'
     switch [:n,'dry-run',:dryrun]
 ```
 
