@@ -80,8 +80,8 @@ NAME
     todo list
 
 SYNOPSIS
-    todo list
-    todo list tasks
+    todo list -l
+    todo list [-c] [-s SORT] tasks
     todo list contexts
 
 DESCRIPTION
