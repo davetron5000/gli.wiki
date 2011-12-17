@@ -69,5 +69,39 @@ We need:
 
 Now, let's tackle options.  Allowing each subcommand to have their own namespace of options is going to be complex to build and complex to understand; I don't think that a developer will actually want this.  What they *will* want is to have the help indicate which options go with which subcommands.  This will mostly be a task for the help system.
 
-
 [issue22]: https://github.com/davetron5000/gli/issues#issue/22
+
+# Help System
+
+The main issue with making this work is making sure the help system is good.  I think the current command help system is not going to cut it with subcommands.  It might time to move to the more git-like man-page style help, e.g.:
+
+```
+NAME
+    todo list
+
+SYNOPSIS
+    todo list
+    todo list tasks
+    todo list contexts
+
+DESCRIPTION
+    List things from the tasklist
+
+OPTIONS
+    -l, --long 
+        List in long form
+
+COMMANDS
+    With no command, lists tasks.
+
+    tasks
+        Lists the tasks in your task list
+        -c, --completed  - show completed tasks as well
+        -s, --sort=ORDER - order tasks, one of time, name, status
+
+    contexts
+        Lists the contexts available in your task list
+        
+````
+
+This does break down if we have sub-subcommands, but this seems somewhat more rare.  Still, the structure is somewhat recursive and it could still work.
