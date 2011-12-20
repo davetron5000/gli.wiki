@@ -105,3 +105,6 @@ COMMANDS
 ````
 
 This does break down if we have sub-subcommands, but this seems somewhat more rare.  Still, the structure is somewhat recursive and it could still work.
+
+This will complicate the command-specific help system, since we probably want to maintain the existing format for non-subcommands.  Or do we?  We could change around the entire help system to be more "man" like.
+
