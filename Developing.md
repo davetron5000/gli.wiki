@@ -11,7 +11,7 @@ Unit tests all pass on the supported rubies
     > for ruby in 1.9.2 1.8.7 jruby ree rbx 
     do
     rvm install $ruby
-    rvm use $uby
+    rvm use $ruby
     rvm gemset create gli-dev
     rvm gemset use gli-dev
     gem install bundler
