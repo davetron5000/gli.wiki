@@ -1,3 +1,9 @@
+## v1.6.0 - April 9, 2012
+
+* Can add multi-paragraph descriptions via a double line break`
+* New command, `default_command`
+* Bugfixes related to scaffolded apps
+
 ## v1.3.7 - November 21, 2011
 
 * File permissions on created config files set more strictly, (see #58), thanks @bemurphy!)
