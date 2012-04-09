@@ -1,6 +1,6 @@
 ## v1.6.0 - April 9, 2012
 
-* Can add multi-paragraph descriptions via a double line break`
+* Can add multi-paragraph descriptions via a double line break
 * New command, `default_command`
 * Bugfixes related to scaffolded apps
 
