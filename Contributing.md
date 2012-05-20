@@ -3,7 +3,7 @@
 Contributions are welcome as long as they are part of my vision for GLI (or can be treated as optional to the user).
 
 1. Fork my Repository
-2. Create a branch off of master
+2. Create a branch off of gli-2 (**master is no longer the canonical branch**)
 3. Make your changes:
    * Please include tests and watch out for reek and roodi; i.e. keep your code clean
    * If you make changes to the gli executable or the scaffolding, please update the cucumber features

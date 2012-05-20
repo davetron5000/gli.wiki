@@ -45,6 +45,10 @@ A `--` at any time stops processing and sends the rest of the argument to the co
 
 Commands are simply strings with no spaces in them that indicate the command given to your application.  This is the "commit" it `git commit`.
 
+### Subcommands
+
+Commands can be infinitely nested, e.g. to make a command like `git remote`.   
+
 ## Arguments
 
 Arguments can be anything, and can be interpretted however you like, depending on the command.  There is no currently no way to specify a required number of arguments in GLI.

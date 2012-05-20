@@ -1,94 +1,60 @@
 # Reference
 
-This is an overview of the GLI DSL.  The RDoc is occasionally more specific, and occasionally absent, so this is the best place to see what's available
+This is an overview of the GLI DSL.  The RDoc for `GLI::App`, `GLI::DSL`, and `GLI::Command` is fairly complete, so refer to the
+RDoc for more info.
+
+## accept
+
+This is a pass-through to `OptionParser`'s `accept` method that allows you to implement your own type conversions from
+command-line arguments.
 
 ## action
 
-Specify the action to take when a command is executed from the command line.  This is only usable in a command block on the command object (e.g. `c.action`).  This takes a block that yields three parameters: a hash of global options specified on the commandline, a hash of command-specific options specified on the command line, and an array of arguments parsed after the options were set on the command line.  So, a command like `git --git-dir=/tmp commit -a -m 'Foo bar' foo.c bar.c` would result in the global hash containing `:'git-dir' => '/tmp'`, the options hash containing `:a => true, :m => 'Foo bar'` and the arguments array being `'foo.c', 'bar.c'`
-
-```ruby
-    c.action do |global_options,options,arguments|
-      raise "Must supply one file" unless arguments.size == 1
-      if global_options[:force] || !File.exists?(arguments[0])
-        write_file(arguments[0])
-      else
-        puts "Not overwriting #{arguments[0]}"
-      end
-    end
-```
+Specify the action to take when a command is executed from the command line.  
 
 ## arg_name
 
-Describe the name of the argument to the next flag or command.  This can be used at the global level or inside a command block on the command object (e.g. `c.arg_name`)
-
-```ruby
-    desc 'File name to use when writing data'
-    arg_name 'path_to_file'
-    flag [:f,:filename]
-```
+Describe the name of the argument to show the user in the help system for the next flag or command.  This can be used at the global level or inside a command block on the command object (e.g. `c.arg_name`).  
 
 ## config_file
 
-Name the configuration file for your applicaiton.  This can either be an absolute path to where the applicaiton will find the configuration file, or a relative path, that will be interpretted as relative to the user's home directory.  Default is `nil`, which means no configuration file will be used.  Declaring this creates a special `initconfig` command that can bootstrap this configuration file for your users.  See [[Config]].
-
-```ruby
-    config_file '.glirc'
-```
+Name the configuration file for your applicaiton.  See [[Config]].
 
 ## command
 
-Declare a command.  This takes a symbol, String, or Array of symbols/Strings and a block.  The block yields one argument, the command itself.   This argument should be used to describe the command-specific options as well as to specify the code to run when this command is called.
+Declare a command or subcommand.  The are generally two forms:
 
-```ruby
-    desc 'Commit your changes'
-    command :commit do |c|
-      c.desc 'Message for your commit'
-      c.flag :m
-      c.action do |global_options,options,arguments|
-        # ...
-      end
-    end
-```
+* String, Symbol, or Array of String/Symbol - declare a command that has one or more names.  The first in an Array is the primary name of the command.  In this form, `command` takes a block that can be used to declare options as well as the action
+* A Hash with one key/value pair: the key is a String, Symbol or Array of String/Symbol representing the name of the command.  The value is an array of Symbol of the names of commands that should be triggered, in order, by this command.  In this form, no block should be given, since this command just chains other commands.
+
+## commands_from
+
+Specify a path, relative to the Ruby load path, from which any `.rb` file should be `require`ed, as a means to put commands in a separate files.  This could also be used as a plugin mechanism.
+
+## default_command
+
+Inside a command block, this can be used to specify which subcommand to run by default if the user omits the subcommand on the
+command line.
+
+## default_desc
+
+For a command with subcommands *and* an action block, this can be used to specify what happens in the action block.
 
 ## default_value
 
 Indicate the default value of the next flag.  This can be used at the global level or inside a command block on the command object.  The value will be shown in the help text.
 
-```ruby
-    desc 'File name to use when writing data'
-    arg_name 'path_to_file'
-    default_value Etc.getpwuid.dir + "/foobar.txt"
-```
-
 ## desc
 
 Describe the next flag, switch, or command you will declare.  This can be used at the global level or inside a command block on the command object.
-
-```ruby
-    desc 'Be much more verbose'
-    c.switch [:v,:verbose]
-```
 
 ## flag
 
 Declare a flag, which is a command line switch that takes an argument.  This takes either a symbol, String, or an array of symbols/Strings.  The first symbol decared is used in your program to determine the flag's value at runtime.  This can be used at the global level or inside a command block on the command object.
 
-```ruby
-    desc 'File name to use when writing data'
-    flag [:f,'filename']
-```
-
 ## long_desc
 
-Provide a more lengthy description of the next flag, switch, or command you will declare.  This will appear in command line output for commands when you get help for a command.  For flags and switches, this will **only** appear in the generated rdoc and *not* on the command line.  This can be used at the global level or inside a command block on the command object.
-
-```ruby
-    desc 'Commit changes'
-    long_desc <<EOS
-    Packages your commit for sending to a remote repository.  This will only commit
-    things that you've explcitly added using the "add" command.
-    EOS
-```
+Provide a more lengthy description of the next flag, switch, or command you will declare.  This will appear in command line output for commands when you get help for a command.   Two newlines will be interpretted as a new paragraph in the output.  This can be used at the global level or inside a command block on the command object.
 
 ## on_error
 
@@ -118,30 +84,7 @@ Use this (doesn't take arguments) to indicate that, when the user issues the com
 
 Declare a switch, which is a command-line switch taking no argument that indicates a boolean "true" when specified on the command line.  This takes either a symbol, String or array of symbols/Strings.  The first symbol declared is used in your program to determine if the switch was set.  This can be used at the global level or inside a command block on the command object.
 
-```ruby
-    desc 'Dry-run, don''t change the disk'
-    switch [:n,'dry-run',:dryrun]
-```
-
-## use_openstruct
-
-By default, GLI passes `global_options` and `options` to command `action` blocks, `pre` blocks, and `post` blocks as `Hash`es.  If you'd like to receive them as an `OpenStruct`:
-
-```ruby
-    use_openstruct true
-```
-
-The arguments passed to your blocks are actually a subclass of `OpenStruct` that provides `[]` and `[]=` access to make them hash-like.
-
-_(Note that previous versions of GLI passed the `OpenStruct` by default; this created complication and confusion, since `OpenStruct` doesn't conform to the `Hash` interface)_
-
 ## version
 
 Indicate the verison of your application/library.  This is used by the default `help` command to allow users to see the version of your application.  The value provided by the scaffolding should be sufficient, but you can change it here if you prefer another way of managing your application's version.
-
-```ruby
-    require 'gli_version'
-
-    version GLI::VERSION
-```
 

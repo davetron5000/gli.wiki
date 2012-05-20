@@ -2,21 +2,20 @@ You don't need to do anything special to message the user about errors (though i
 
 GLI will exit zero if no exception was raised.  GLI will exit nonzero as follows:
 
-* If there is a problem parsing the command line (e.g. unknown command, unknown flag), GLI exits with -1
-* If *your* code raises an exception, GLI exits with -2
+* If there is a problem parsing the command line (e.g. unknown command, unknown flag), GLI exits with 64
+* If *your* code raises an exception, GLI exits with 1
 
 ## Custom Exit Codes
 
-To skip GLI's exit status handling, instead of just raising an exception, do one of the following:
+If you need to exit but don't have an exception to raise, you can use either `exit_now!` or `help_now!`.  `exit_now!` with raise
+a `CustomExit` for you with the mesage and optional exit status.
 
-* `exit_now!(message,exit_code)`
-* `raise CustomExit(message,exit_code)`
-
-In both cases, the message will be displayed to the user as if you raised any other exception, and GLI will cause your program to exit with the status code provided.
+`help_now!` will do the same, but will also redisplay the help for the command the user attempted to execute.  This is useful for
+sanity-checking command-line arguments.
 
 ### What's the point of `CustomExit`?
 
-If you need some very sophisticated error reporting and message codes, peppering your code with `exit_now!` might lead to a mess.  In this case,  you would use `CustomExit` as a base class for your exceptions:
+If you need some very sophisticated error reporting and message codes, peppering your code with `exit_now!` might lead to a mess.  In this case,  you could use `CustomExit` as a base class for your exceptions:
 
 ```ruby
     class NoNetworkConnection < CustomExit
@@ -31,21 +30,20 @@ If you need some very sophisticated error reporting and message codes, peppering
     end
 ```
 
+You could also mix in `GLI::StandardException` to any exception that you get:
 
-## Migrating older GLI-powered applications
-
-The exit status is implemented as a return value from `GLI.run`.  This means that your existing application will need to exit with the return value.  In other words change this:
-
-    GLI.run(ARGV)
-
-to this:
-
-    exit GLI.run(ARGV)
+```ruby
+def doit
+  # some code that might raise
+rescue => ex
+  ex.extends(GLI::StandardException)
+  raise
+end
+```
 
 ## Debugging installed GLI applications
 
-Unless you have overridden the `on_error` [[hook|Hooks]], GLI will not make the backtrace of any exceptions caught available.  To cause GLI to print it, set the environment variable 'GLI_DEBUG' to 'true'.
-
+Unless you have overridden the `on_error` [[hook|Hooks]], GLI will not make the backtrace of any exceptions caught available.  To cause GLI to print it, set the environment variable 'GLI_DEBUG' to 'true'.  This is useful for debugging your application
 
     $ bin/gli foo
     error: Unknown command 'foo'
@@ -55,3 +53,8 @@ Unless you have overridden the `on_error` [[hook|Hooks]], GLI will not make the 
     	from /Users/davec/Projects/gli/lib/gli.rb:244:in `parse_options'
     	from /Users/davec/Projects/gli/lib/gli.rb:139:in `run'
     	from bin/gli:70
+
+This should also work when running system tests:
+
+    $ GLI_DEBUG=true rake cucumber
+

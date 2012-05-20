@@ -1,3 +1,15 @@
+## v2.0.0 - TBD
+
+*2.0!*
+
+* Subcommands
+* Better help output
+* Way more features when declaring flags and switches
+* `OptionParser` underneath, so you get all of it's power (and none of it's weaknesses)
+* Switches are negatable by default
+* Bootstraped apps are better, including aruba, an rvmrc, and more modern filenames
+* More easily place command declarations in external files
+
 ## v1.6.0 - April 9, 2012
 
 * Can add multi-paragraph descriptions via a double line break

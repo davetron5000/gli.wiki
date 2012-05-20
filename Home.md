@@ -14,36 +14,46 @@ Install if you need to:
 
 The simplest way to get started is to create a scaffold project
 
-    > gli init my_proj command_name other_command_name
-    > my_proj/bin/my_proj help
-    usage: my_proj command [options]
+    > gli init todo list add complete
+    > cd todo
+    > bin/todo help
+    NAME
+        todo - Describe your application here
 
-    Version: 0.0.1
+    SYNOPSIS
+        todo [global options] command [command options] [arguments...]
 
-    Options:
-        -f, --flagname=The name of the argument - Describe some flag here (default: 
-                                                  the default)
-        -s, --switch                            - Describe some switch here
+    VERSION
+        0.0.1
 
-    Commands:
-        command_name       - Describe command_name here
-        help               - Shows list of commands or help for one command
-        other_command_name - Describe other_command_name here
+    GLOBAL OPTIONS
+        -f, --flagname=The name of the argument - Describe some flag here (default: the default)
+        --help                                  - Show this message
+        -s, --[no-]switch                       - Describe some switch here
 
-    > my_proj/bin/my_proj help command_name
-    command_name [options] Describe arguments to command_name here
-        Describe command_name here
+    COMMANDS
+        add      - Describe add here
+        complete - Describe complete here
+        help     - Shows a list of commands or help for one command
+        list     - Describe list here
 
-    Options:
-        -f arg - Describe a flag to command_name (default: default)
-        -s     - Describe a switch to command_name
+      > bin/todo help list
+      NAME
+          list - Describe list here
 
-As you can see, a lot of work has been done fore you, in terms of help output and command-line parsing.  This is the point of GLI.
+      SYNOPSIS
+          todo [global options] list [command options] Describe arguments to list here
+
+      COMMAND OPTIONS
+          -f arg - Describe a flag to list (default: default)
+          -s     - Describe a switch to list
+
+As you can see, a lot of work has been done fore you, in terms of help output and command-line parsing.  This is the point of GLI.  All you need to do is fill in your app-specific logic
 
 The scaffold project that was created in `./my_proj` comes with:
 
 * executable in `./my_proj/bin/my_proj`.  This file demonstrates most of what you need to describe your command line interface.
-* an empty test in `./my_proj/test/tc_nothing.rb` that can bootstrap your tests
+* an empty test in `./my_proj/test/test_nothing.rb` that can bootstrap your tests as well as a basic feature file in `features` that you can run via aruba to do BDD-style tests
 * a gemspec shell
 * a README shell
 * Rakefile that can generate RDoc, package your Gem, and run tests
