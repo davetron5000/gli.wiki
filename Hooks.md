@@ -64,6 +64,19 @@ end
 
 Inside the around block, calls like `exit_now!` and `help_now!` work as you'd expect. To abort command execution, just don't call the command.  Also note that the pre hook will have been called and if you exit the around block normally, the post hook will be called after.
 
+### Skipping the around hook
+
+Just as with pre and post hooks, you can configure any command to skip the around hook.  For example, GLI's help command skips it.
+
+```ruby
+
+skips_around
+command :foo do |c|
+  c.action do
+    # around hook will not be called
+  end
+end
+
 ## Error Hook
 
 Your commands should [[simply raise exceptions|Error-Handling]] if anything went wrong and you wish to halt program execution.  The Error hook is called in these cases.  The error hook is also called at any other part of the application lifecycle, so the parsed command line options may not be available.  All that is given to the block is the exception that triggered the error:
