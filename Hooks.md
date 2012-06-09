@@ -49,6 +49,21 @@ You can configure certain commands that, if issued by the user, will skip the po
 
 _The help command skips the post block by default.  This wasn't always the case and if you really want the help command to run the post block, call `GLI::DefaultHelpCommand.skips_post=false` somewhere before GLI runs._
 
+## Around Hook
+
+Often, a global resource you want to set up expects to be given a block for resource management, such as an open file.  The pre/post hook mechanism isn't convenient for this use case, so you can use an around hook.  The only tricky part is that you have to remember to call the code block GLI gives you, which will execute the command:
+
+```ruby
+around do |global_options,command,options,arguments,code|
+  File.open(global_options[:filename],'w') do |file|
+    options[:file] = file
+    code.call
+  end
+end
+```
+
+Inside the around block, calls like `exit_now!` and `help_now!` work as you'd expect. To abort command execution, just don't call the command.  Also note that the pre hook will have been called and if you exit the around block normally, the post hook will be called after.
+
 ## Error Hook
 
 Your commands should [[simply raise exceptions|Error-Handling]] if anything went wrong and you wish to halt program execution.  The Error hook is called in these cases.  The error hook is also called at any other part of the application lifecycle, so the parsed command line options may not be available.  All that is given to the block is the exception that triggered the error:
