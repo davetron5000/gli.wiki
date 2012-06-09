@@ -2,7 +2,7 @@
 
 * Fixed bug where `default_command` didn't work for top level commands.  Fix courtesy @v-yarotsky
 * Added around hook for automatic-resource-management of global setup.  Idea courtesy @v-yarotsky
-* Doc fixes from *v-yarotsky and @aterris
+* Doc fixes from @v-yarotsky and @aterris
 
 ## v2.0.0.rc3 - May 28
 
