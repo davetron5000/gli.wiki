@@ -1,3 +1,9 @@
+## v2.0.0.rc5-rc8 - Aug 12
+
+* Brought back rdoc feature
+* Make `include GLI` backwards-compatible (but `GLI.run` fail with a useful message)
+* Various bug fixes
+
 ## v2.0.0.rc4 - Jun 9
 
 * Fixed bug where `default_command` didn't work for top level commands.  Fix courtesy @v-yarotsky
