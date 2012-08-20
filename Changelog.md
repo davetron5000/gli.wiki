@@ -1,18 +1,4 @@
-## v2.0.0.rc5-rc8 - Aug 12
-
-* Brought back rdoc feature
-* Make `include GLI` backwards-compatible (but `GLI.run` fail with a useful message)
-* Various bug fixes
-
-## v2.0.0.rc4 - Jun 9
-
-* Fixed bug where `default_command` didn't work for top level commands.  Fix courtesy @v-yarotsky
-* Added around hook for automatic-resource-management of global setup.  Idea courtesy @v-yarotsky
-* Doc fixes from @v-yarotsky and @aterris
-
-## v2.0.0.rc3 - May 28
-
-*2.0!*
+## v2.0.0 - August 14, 2012
 
 * Subcommands
 * Better help output
@@ -21,6 +7,12 @@
 * Switches are negatable by default
 * Bootstraped apps are better, including aruba, an rvmrc, and more modern filenames
 * More easily place command declarations in external files
+* Enhanced rdoc
+* Make `include GLI` backwards-compatible (but `GLI.run` fail with a useful message)
+* Fixed bug where `default_command` didn't work for top level commands.  Fix courtesy @v-yarotsky
+* Added around hook for automatic-resource-management of global setup.  Idea courtesy @v-yarotsky
+* Doc fixes from @v-yarotsky and @aterris
+* Various bug fixes
 
 ## v1.6.0 - April 9, 2012
 
