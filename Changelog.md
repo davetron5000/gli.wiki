@@ -1,3 +1,13 @@
+## v2.1.0 - Sept 13, 2012
+
+* Can document command arguments as optional and/or multiple (see [85])
+* Restore `-c` to the help command and make it work with sub commands for shell completion assistance (see [105])
+* Option to leave `ARGV` unmodified (see [103])
+
+[85]: https://github.com/davetron5000/gli/issues/85
+[105]: https://github.com/davetron5000/gli/issues/105
+[103]: https://github.com/davetron5000/gli/issues/103
+
 ## v2.0.0 - August 14, 2012
 
 * Subcommands
