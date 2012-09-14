@@ -72,6 +72,12 @@ A short description what of your program does, to include as the first part of t
 
 Declare code to run before every command.  This is not available inside a command block.  This takes a block that will receive four arguments: the global argument hash (as in `action`), the command (instance of Command), the command-specific options (as in `action`, and the parsed command line arguments (as in `action`).  If this block evaluates to false, the command will not be executed and the program will stop.  See [[Hooks]].
 
+## preserve_argv
+
+If called, `ARGV` (or whatever is passed to `run()`) will *not* be modified; it will be copied before use.  This allows you to have complete access to the command line via `ARGV` anywhere in your code if you need to.
+
+This is *off* by default, as turning it on would break backwards compatibility.
+
 ## skips_post
 
 Use this (doesn't take arguments) to indicate that, when the user issues the command following, the post block should not be called after the command executes.
