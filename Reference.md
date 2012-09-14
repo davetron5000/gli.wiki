@@ -16,6 +16,62 @@ Specify the action to take when a command is executed from the command line.
 
 Describe the name of the argument to show the user in the help system for the next flag or command.  This can be used at the global level or inside a command block on the command object (e.g. `c.arg_name`).  
 
+When used on a command, you can provide an optional list of modifiers:
+* `:optional` - indicate that this argument is optional. Affects help output only.
+* `:multiple` - indicate that the argument has a "or more" arity
+
+### Examples
+
+```ruby
+arg_name 'task_name', :multiple
+command :new do |c|
+  # ..
+end
+```
+
+```
+> my_app help new
+NAME
+    new
+
+SYNOPSIS
+    my_app new task_name[, task_name]*
+```
+
+
+```ruby
+arg_name 'task_name', :optional
+command :new do |c|
+  # ..
+end
+```
+
+```
+> my_app help new
+NAME
+    new
+
+SYNOPSIS
+    my_app new [task_name]
+```
+
+```ruby
+arg_name 'task_name', [:optional, :multiple]
+command :new do |c|
+  # ..
+end
+```
+
+```
+> my_app help new
+NAME
+    new
+
+SYNOPSIS
+    my_app new [task_name][, task_name]*
+```
+
+
 ## config_file
 
 Name the configuration file for your applicaiton.  See [[Config]].
