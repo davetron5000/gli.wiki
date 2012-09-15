@@ -142,6 +142,11 @@ Use this (doesn't take arguments) to indicate that, when the user issues the com
 
 Use this (doesn't take arguments) to indicate that, when the user issues the command following, the pre block should not be called before the command executes.  As an example, the builtin `help` command skips the pre block
 
+
+## sort_help
+
+Use this to affect how the commands in the help are sorted.  By default, they are sorted by name, alphabetically.  By using `:manually`, they will be ordered based on the order declared
+
 ## switch
 
 Declare a switch, which is a command-line switch taking no argument that indicates a boolean "true" when specified on the command line.  This takes either a symbol, String or array of symbols/Strings.  The first symbol declared is used in your program to determine if the switch was set.  This can be used at the global level or inside a command block on the command object.
@@ -150,3 +155,6 @@ Declare a switch, which is a command-line switch taking no argument that indicat
 
 Indicate the verison of your application/library.  This is used by the default `help` command to allow users to see the version of your application.  The value provided by the scaffolding should be sufficient, but you can change it here if you prefer another way of managing your application's version.
 
+# wrap_help_text
+
+By default, help text is wrapped to the size of the terminal.  You can turn this entirely off by using `:never`, or you can turn off wrapping only when the output is not a TTY via `:tty_only`.
