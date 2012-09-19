@@ -1,3 +1,7 @@
+## v2.2.1 - Sept 19, 2012
+
+* Fix bug in `_doc` command on 1.8 rubies
+
 ## v2.2.0 - Sept 19, 2012
 
 * Improve format of rdoc from the `_doc` command
