@@ -1,3 +1,18 @@
+## v2.2.0 - Sept 19, 2012
+
+* Improve format of rdoc from the `_doc` command
+* App can get a `long_desc` (see [101])
+* `-h` for a command or subcommand shows help for that command or subcommand (see [104])
+* Allow flag default values to be masked, e.g. for passwords in a config file (see [71])
+* Allow manual ordering of help commands, instead of sorting (see [83])
+* Better control of help text wrapping; can disable or enable only for TTY (see [100])
+
+[100]: https://github.com/davetron5000/gli/issues/101
+[100]: https://github.com/davetron5000/gli/issues/100
+[104]: https://github.com/davetron5000/gli/issues/104
+[71]: https://github.com/davetron5000/gli/issues/71
+[83]: https://github.com/davetron5000/gli/issues/83
+
 ## v2.1.0 - Sept 13, 2012
 
 * Can document command arguments as optional and/or multiple (see [85])
