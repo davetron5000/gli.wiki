@@ -8,7 +8,7 @@
 * Better control of help text wrapping; can disable or enable only for TTY (see [100])
 
 [100]: https://github.com/davetron5000/gli/issues/101
-[100]: https://github.com/davetron5000/gli/issues/100
+[101]: https://github.com/davetron5000/gli/issues/100
 [104]: https://github.com/davetron5000/gli/issues/104
 [71]: https://github.com/davetron5000/gli/issues/71
 [83]: https://github.com/davetron5000/gli/issues/83
