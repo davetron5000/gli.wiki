@@ -1,12 +1,14 @@
 ## v2.3.0 - Oct 2, 2012
 
-* Bugfix in scaffold, courtesy @pengwynn, (see [108])
+* Bugfix in scaffold, courtesy [@pengwynn], (see [108])
 * Options now available as strings and symbols from `options` and `global_options` hashes passed to `action` blocks (see [106])
-* Proper verbatim help output that I botched initially.  Now, `:verbatim` does no wrapping of any kind.  Courtesy, @d1 (see [107])
+* Proper verbatim help output that I botched initially.  Now, `:verbatim` does no wrapping of any kind.  Courtesy, [@d1] (see [107])
 
 [106]: https://github.com/davetron5000/gli/issues/106
 [107]: https://github.com/davetron5000/gli/issues/107
 [108]: https://github.com/davetron5000/gli/issues/108
+[@d1]: https://github.com/d1
+[@pengwynn]: https://github.com/pengwynn
 
 ## v2.2.1 - Sept 19, 2012
 
