@@ -17,7 +17,7 @@ Once the command line arguments are parsed, the pre hook, if included, will be c
 
 If the block evaluates to false, the program will stop and the command requested will not be executed.
 
-### Skpping the pre block
+### Skipping the pre block
 
 You can configure certain commands that, if issued by the user, will skip the pre block entirely.  To do this, use `skips_pre` before the command:
 
@@ -43,7 +43,7 @@ The post hook is called after your command runs, assuming there has been no erro
     end
 ```
 
-### Skpping the post block
+### Skipping the post block
 
 You can configure certain commands that, if issued by the user, will skip the post block entirely.  To do this, use `skips_post` before the command.
 
