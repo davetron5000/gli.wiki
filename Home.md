@@ -65,7 +65,7 @@ See [[Features]] for a longer list of GLI's features.  Also, see an [[Example]] 
 
 * [[Reference]] - List of all DSL methods for GLI
 * [[Changelog]] - What's new in each version
-* [[Contributing]] - How to contribute patches
+* [[Contributing|https://github.com/davetron5000/gli/blob/gli-2/CONTRIBUTING.md]] - How to contribute patches
 * [[Developing]] - How to set up your development environment for GLI
 * [[RubyDoc|http://davetron5000.github.com/gli]]
 * [[Source|http://www.github.com/davetron5000/gli]]
