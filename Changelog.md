@@ -1,3 +1,9 @@
+## v2.4.0 - Oct 10, 2012 (forthcoming)
+
+* Expand `commands_from` to allow for requiring files from an absolute path outside the load path, so as to allow for runtime plugins, courtesy [@pengwynn] (see [109])
+
+[109]: https://github.com/davetron5000/gli/issues/109
+
 ## v2.3.0 - Oct 2, 2012
 
 * Bugfix in scaffold, courtesy [@pengwynn], (see [108])
