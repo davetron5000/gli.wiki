@@ -85,7 +85,7 @@ Declare a command or subcommand.  There are generally two forms:
 
 ## commands_from
 
-Specify a path, relative to the Ruby load path, from which any `.rb` file should be `require`ed, as a means to put commands in a separate files.  This could also be used as a plugin mechanism.
+Specify a path from which any `.rb` file should be `require`ed, as a means to put commands in a separate files.  This could also be used as a plugin mechanism.  When the path is an absolute path, `*.rb` files are required from this path.  When the path is relative, files are found relative to the `LOAD_PATH`.  The first form is useful for runtime plugin support.  The second is useful for organizing your app's commands into various files.
 
 ## default_command
 
