@@ -1,4 +1,4 @@
-## v2.4.0 - Oct 10, 2012 (forthcoming)
+## v2.4.0 - Oct 11, 2012
 
 * Expand `commands_from` to allow for requiring files from an absolute path outside the load path, so as to allow for runtime plugins, courtesy [@pengwynn] (see [109])
 
