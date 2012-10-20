@@ -1,3 +1,9 @@
+## v2.4.1 - Oct 20, 2012
+
+* Bugfix for help output when using an unknown command.  Help advised you to use `gli` and not the actual app name to get help.  (see [111])
+
+[111]: https://github.com/davetron5000/gli/issues/111
+
 ## v2.4.0 - Oct 11, 2012
 
 * Expand `commands_from` to allow for requiring files from an absolute path outside the load path, so as to allow for runtime plugins, courtesy [@pengwynn] (see [109])
