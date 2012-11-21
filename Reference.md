@@ -98,7 +98,27 @@ For a command with subcommands *and* an action block, this can be used to specif
 
 ## default_value
 
-Indicate the default value of the next flag.  This can be used at the global level or inside a command block on the command object.  The value will be shown in the help text.
+Indicate the default value of the next flag or switch.  This can be used at the global level or inside a command block on the command object.  The value will be shown in the help text.
+
+### Regarding switches
+
+A switch default value *other* than false is a bit odd, but not totally crazy.  Note that it *only* makes sense if the switch can be negated.  For example:
+
+```ruby
+desc "Show verbose output"
+default_value true
+switch :verbose, :negatable => false
+```
+
+In this case, it's *impossible* to turn off the switch.  Thus, this form is not allowed, and GLI will raise an error about it.  Instead, this:
+
+```ruby
+desc "Show verbose output"
+default_value true
+switch :verbose
+```
+
+Means that, by default `verbose` is on, but the user can turn it off via `--no-verbose`
 
 ## desc
 
