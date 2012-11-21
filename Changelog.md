@@ -1,3 +1,11 @@
+## v2.5.0 - Nov 21, 2012
+
+* Switches can now be defaulted to "on" (see [86])
+* Options are ordered based on help command order (e.g. manual vs. alphabetic) as opposed to being always alpha (see [114])
+
+[86]: https://github.com/davetron5000/gli/issues/86
+[114]: https://github.com/davetron5000/gli/issues/114
+
 ## v2.4.1 - Oct 20, 2012
 
 * Bugfix for help output when using an unknown command.  Help advised you to use `gli` and not the actual app name to get help.  (see [111])
