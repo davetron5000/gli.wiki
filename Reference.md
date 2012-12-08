@@ -175,6 +175,6 @@ Declare a switch, which is a command-line switch taking no argument that indicat
 
 Indicate the verison of your application/library.  This is used by the default `help` command to allow users to see the version of your application.  The value provided by the scaffolding should be sufficient, but you can change it here if you prefer another way of managing your application's version.
 
-# wrap_help_text
+## wrap_help_text
 
-By default, help text is wrapped to the size of the terminal.  You can turn this entirely off by using `:never`, or you can turn off wrapping only when the output is not a TTY via `:tty_only`.
+By default, help text is wrapped to the size of the terminal.  If you'd like to format it yourself, use +:verbatim+, and if you'd like it always all on one line use +:one_line+
