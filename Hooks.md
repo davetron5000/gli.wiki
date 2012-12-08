@@ -1,6 +1,6 @@
 # Hooks
 
-GLI provides three basic hooks for running code at different parts of your application's lifecycle.
+GLI provides four hooks for running code at different parts of your application's lifecycle - a pre, a post, and around, and an error.
 
 ## Pre Hook
 
@@ -69,13 +69,13 @@ Inside the around block, calls like `exit_now!` and `help_now!` work as you'd ex
 Just as with pre and post hooks, you can configure any command to skip the around hook.  For example, GLI's help command skips it.
 
 ```ruby
-
 skips_around
 command :foo do |c|
   c.action do
     # around hook will not be called
   end
 end
+```
 
 ## Error Hook
 
