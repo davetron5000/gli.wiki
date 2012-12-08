@@ -1,13 +1,14 @@
 # Supported Platforms
 
-I regularly develop and test on
+[![Build Status](https://secure.travis-ci.org/davetron5000/gli.png?branch=gli-2)](https://travis-ci.org/davetron5000/gli)
 
-* 1.8.7
-* 1.9.2
-* 1.9.3
-* Ruby Enterprise Edition 1.8.7
-* Rubinius
-* JRuby
+Travis is currently building on 
 
-If you're interested in other versions of Ruby, let me know, and I'll add them to my test suite
+- 1.9.2
+- 1.9.3
+- 1.8.7
+- ree
+- 2.0.0
+
+GLI should work on JRuby as well, although there is a problem with Travis where I cannot get the build working there.
 
