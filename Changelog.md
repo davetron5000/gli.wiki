@@ -1,3 +1,7 @@
+## v2.5.1 - Dec 8, 2012
+
+* Options are ordered based on help command order (e.g. manual vs. alphabetic) as opposed to being always alpha, **working on 1.8 Rubies** (The fix for [114] was insufficient) 
+
 ## v2.5.0 - Nov 21, 2012
 
 * Switches can now be defaulted to "on" (see [86])
