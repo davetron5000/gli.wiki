@@ -1,3 +1,10 @@
+## v2.5.2 - Dec 9, 2012
+
+* Apps can have dashes in their names now, (see [117] and thanks to [@kale]!)
+
+[@kale]: https://github.com/kale
+[117]: https://github.com/davetron5000/gli/issues/117
+
 ## v2.5.1 - Dec 8, 2012
 
 * Options are ordered based on help command order (e.g. manual vs. alphabetic) as opposed to being always alpha, **working on 1.8 Rubies** (The fix for [114] was insufficient) 
