@@ -25,7 +25,7 @@ This will create a new command called `initconfig` that will create an initial v
         -u, --url=url                    - URL to ticketing system XML-RPC endpoint
         --username=username              - Username for ticketing system
 
-    SCOMMANDS
+    COMMANDS
         done       - Complete one or more todo items, removing them from the list
         help       - Shows list of commands or help for one command
         initconfig - Initialize the config file using current global options
