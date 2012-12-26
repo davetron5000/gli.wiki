@@ -1,3 +1,13 @@
+## v2.5.3 - Dec 26, 2012
+
+* Fix hard-coded `todo` in scaffold (see [118], thanks to [@pengwynn])
+* Require `pathname` explicitly (see [112])
+* Doc typos (see [120], thanks again to [@pengwynn]!)
+
+[118]: https://github.com/davetron5000/gli/issues/118
+[112]: https://github.com/davetron5000/gli/issues/112
+[120]: https://github.com/davetron5000/gli/issues/120
+
 ## v2.5.2 - Dec 9, 2012
 
 * Apps can have dashes in their names now, (see [117] and thanks to [@kale]!)
