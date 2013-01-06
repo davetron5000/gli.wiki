@@ -130,7 +130,7 @@ Both this, and the default command are necessary complexities of handling subcom
 
 ## Flags and Switches
 
-You may think that flags and switches are scoped to,and associated with subcommands.  In a certain sense they are, but their implementation was not done this way.  In reality, all flags and switches of commands and subcommands are "owned" by the top level command. Issue [96] exists to correct this, which would eliminate the complexity I'll now describe.
+You may think that flags and switches are scoped to, and associated with, subcommands.  In a certain sense they are, but their implementation was not done this way.  In reality, all flags and switches of commands and subcommands are "owned" by the top level command. Issue [96] exists to correct this, which would eliminate the complexity I'll now describe.
 
 Suppose we have this code:
 
