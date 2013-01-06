@@ -78,7 +78,7 @@ Name the configuration file for your applicaiton.  See [[Config]].
 
 ## command
 
-Declare a command or subcommand.  There are generally two forms:
+Declare a command or [[Subcommand]].  There are generally two forms:
 
 * String, Symbol, or Array of String/Symbol - declare a command that has one or more names.  The first in an Array is the primary name of the command.  In this form, `command` takes a block that can be used to declare options as well as the action
 * A Hash with one key/value pair: the key is a String, Symbol or Array of String/Symbol representing the name of the command.  The value is an array of Symbol of the names of commands that should be triggered, in order, by this command.  In this form, no block should be given, since this command just chains other commands.
@@ -89,12 +89,11 @@ Specify a path from which any `.rb` file should be `require`ed, as a means to pu
 
 ## default_command
 
-Inside a command block, this can be used to specify which subcommand to run by default if the user omits the subcommand on the
-command line.
+Inside a command block, this can be used to specify which subcommand to run by default if the user omits the subcommand on the command line.  See [[Subcommand]] for more details on how this works.
 
 ## default_desc
 
-For a command with subcommands *and* an action block, this can be used to specify what happens in the action block.
+For a command with subcommands *and* an action block, this can be used to specify what happens in the action block.  See [[Subcommand]] for more details on how this works.
 
 ## default_value
 
