@@ -1,3 +1,9 @@
+## v2.5.4 - Jan 22, 2012
+
+* Add back the "skips" overrides for the help command (see [124])
+
+[124]: https://github.com/davetron5000/gli/issues/124
+
 ## v2.5.3 - Dec 26, 2012
 
 * Fix hard-coded `todo` in scaffold (see [118], thanks to [@pengwynn])
