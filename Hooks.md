@@ -88,3 +88,16 @@ Your commands should [[simply raise exceptions|Error-Handling]] if anything went
 ```
 
 If the block evaluates to true, GLI's normal error handling will occur.  This currently amounts to printing the exception's message to the standard error.  If the block evalulates to false, GLI will do nothing before exiting the program.  This gives you some flexibility on what you want to do when there's an error.
+
+## Hooks and the help command
+
+By default, hooks will not run for the help command.  You can control this by using class methods on the class that implements the help command:
+
+```ruby
+# run the pre block before help
+GLI::Commands::Help.skips_pre    = false
+# run the post block after help
+GLI::Commands::Help.skips_post   = false
+# run the around block around help
+GLI::Commands::Help.skips_around = false
+```
