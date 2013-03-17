@@ -1,5 +1,11 @@
 ## v2.5.4 - Jan 22, 2012
 
+* Fix issue where default command with no description caused a crash (see [131])
+
+[131]: https://github.com/davetron5000/gli/issues/131
+
+## v2.5.4 - Jan 22, 2012
+
 * Add back the "skips" overrides for the help command (see [124])
 
 [124]: https://github.com/davetron5000/gli/issues/124
