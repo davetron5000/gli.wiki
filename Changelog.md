@@ -1,4 +1,4 @@
-## v2.5.4 - Jan 22, 2012
+## v2.5.5 - Jan 22, 2012
 
 * Fix issue where default command with no description caused a crash (see [131])
 
