@@ -47,7 +47,7 @@ If each of these were just classes, they could be tested much more simply (altho
 config '.my_app.conf', :locate => [:cwd,:parents,:home,'/etc/'], :flag => true
 
 # Set up a config file named .my_app.conf, which must be in the user's home directory.
-# Do NOT set up the --config-file global flag
+# Do NOT set up the --config-file global flag - this is how config_file more or less works
 config '.my_app.conf', :locate => :home, :flag => false
 ```
 All of this should be "hookable" by the developer so that I can void things like "merged configs" or other oddities that some find useful.  More pseudo code:
