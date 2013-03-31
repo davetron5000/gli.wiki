@@ -1,10 +1,18 @@
-## v2.5.5 - Jan 22, 2012
+## v2.5.6 - Mar 31, 2013
+
+* Re-fix issue where sub-sub commands were not getting documented properly (see [131] again)
+* Make dirs up to config dir if needed (see [139], thanks @[aussielunix]!)
+
+[139]: https://github.com/davetron5000/gli/pull/139
+[aussielunix]: https://github.com/aussielunix
+
+## v2.5.5 - Jan 22, 2013
 
 * Fix issue where default command with no description caused a crash (see [131])
 
 [131]: https://github.com/davetron5000/gli/issues/131
 
-## v2.5.4 - Jan 22, 2012
+## v2.5.4 - Jan 22, 2013
 
 * Add back the "skips" overrides for the help command (see [124])
 
