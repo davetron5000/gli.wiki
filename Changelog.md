@@ -2,6 +2,14 @@
 
 Redesign of how subcommands are handled to enable each subcommand to have its own space of arguments and options.
 
+**To enable this, you must `subcommand_option_handling :normal`**
+
+```ruby
+subcommand_option_handling :normal
+```
+
+This is inserted into new applications, but isn't the default for backwards compatibility.
+
 ### Before
 
 Subcommands can't use flags or switches the parent uses:
@@ -65,6 +73,8 @@ You might do this:
 ```
 
 The reason for an RC is that it required a fair amount of re-working of the code, so I want to be sure nothings subtle was broken.
+
+Old behavior is the default: https://github.com/davetron5000/gli/blob/fully-nested-subcommands/lib/gli/app.rb#L262
 
 ## v2.5.6 - Mar 31, 2013
 
