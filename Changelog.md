@@ -1,3 +1,71 @@
+## v.2.6.0.rc1 - Jun 15, 2013
+
+Redesign of how subcommands are handled to enable each subcommand to have its own space of arguments and options.
+
+### Before
+
+Subcommands can't use flags or switches the parent uses:
+
+```ruby
+command :tasks do |c|
+  c.flag :long
+  
+  c.command :list do |list|
+    c.flag :long # <---- runtime error
+    c.action do |*|
+    end
+  end
+end
+```
+
+Subcommands can't use a flag/switch with the same name as another subcommand with the same parent:
+
+```ruby
+command :tasks do |c|
+  c.command :list do |list|
+    c.flag :long
+    c.action do |*|
+    end
+  end
+
+  c.command :new do |new|
+    c.flag :long # <----- runtime error
+    c.action do |*|
+    end
+  end
+end
+```
+
+### After
+
+Each subcommand has its own "flagspace":
+
+```ruby
+command :tasks do |c|
+  c.flag :long
+  c.command :list do |list|
+    c.flag :long
+    c.action do |*|
+    end
+  end
+
+  c.command :new do |new|
+    c.flag :long # <----- runtime error
+    c.action do |*|
+    end
+  end
+end
+```
+
+You might do this:
+
+```
+> my_app tasks --long given-to-command list --long given-to-list-subcommand
+> my_app tasks --long given-to-command new --long given-to-list-subcommand
+```
+
+The reason for an RC is that it required a fair amount of re-working of the code, so I want to be sure nothings subtle was broken.
+
 ## v2.5.6 - Mar 31, 2013
 
 * Re-fix issue where sub-sub commands were not getting documented properly (see [131] again)
