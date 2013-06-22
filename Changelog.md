@@ -1,4 +1,19 @@
-## v.2.6.0.rc1 - Jun 15, 2013
+## v.2.6.0 - Jun 22, 2013
+
+* `--version` now just shows the version, courtesy [@brianknight10] (see [138],[143])
+* Synopsis is now more honest - doesn't show `[command options]` if there aren't any, courtesy [@calestar] (see [147]
+* A falsey exit from `pre` will now cause the app to exit nonzero (or with an exception if `GLI_DEBUG` is set), see [146]
+* Support for terminal detection on solaris (see [129])
+
+[@brianknight10]: http://github.com/brianknight10
+[@calestar]: http://github.com/calestar
+[138]:https://github.com/davetron5000/gli/issues/138
+[143]:https://github.com/davetron5000/gli/issues/143
+[147]:https://github.com/davetron5000/gli/issues/147
+[146]:https://github.com/davetron5000/gli/issues/146
+[129]:https://github.com/davetron5000/gli/issues/129
+
+Biggest change is:
 
 Redesign of how subcommands are handled to enable each subcommand to have its own space of arguments and options.
 
