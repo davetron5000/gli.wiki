@@ -1,8 +1,8 @@
 ## v.2.6.0 - Jun 22, 2013
 
 * `--version` now just shows the version, courtesy [@brianknight10] (see [138],[143])
-* Synopsis is now more honest - doesn't show `[command options]` if there aren't any, courtesy [@calestar] (see [147]
-* A falsey exit from `pre` will now cause the app to exit nonzero (or with an exception if `GLI_DEBUG` is set), see [146]
+* Synopsis is now more honest - doesn't show `[command options]` if there aren't any, courtesy [@calestar] (see [147])
+* A falsey exit from `pre` will now cause the app to exit nonzero (or with an exception if `GLI_DEBUG` is set), (see [146])
 * Support for terminal detection on solaris (see [129])
 
 [@brianknight10]: http://github.com/brianknight10
