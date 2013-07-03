@@ -1,4 +1,4 @@
-All future release notes are in the (releases section)[https://github.com/davetron5000/gli/releases]
+All future release notes are in the [releases section](https://github.com/davetron5000/gli/releases)
 ## v.2.6.0 - Jun 22, 2013
 
 * `--version` now just shows the version, courtesy [@brianknight10] (see [138],[143])
