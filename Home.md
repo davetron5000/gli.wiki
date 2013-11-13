@@ -64,6 +64,7 @@ See [[Features]] for a longer list of GLI's features.  Also, see an [[Example]] 
 ## More
 
 * [[Reference]] - List of all DSL methods for GLI
+* [[Subcommands]] - How to create subcommands
 * [[Changelog]] - What's new in each version
 * [[Contributing|https://github.com/davetron5000/gli/blob/gli-2/CONTRIBUTING.md]] - How to contribute patches
 * [[Developing]] - How to set up your development environment for GLI
