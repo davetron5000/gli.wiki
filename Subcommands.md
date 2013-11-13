@@ -8,7 +8,7 @@ GLI2 added subcommand support.  This allows you to have deeply nested commands b
 subcommand_option_handling :normal
 ```
 
-This is needed for backwards compatibility and should be added automatically by GLI when bootstraping apps with 2.6 or greater.
+This is needed for backwards compatibility and should be added automatically by GLI when bootstrapping apps with 2.6 or greater.
 
 See https://github.com/davetron5000/gli/issues/96#issuecomment-27238249 for more info
 
