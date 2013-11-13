@@ -1,5 +1,18 @@
 GLI2 added subcommand support.  This allows you to have deeply nested commands beyond the initial one, e.g. to implement something like `git remote add`.
 
+---
+
+**If you are upgrading from GLI 2.5.x or earlier, you will likely want to add this to your app**
+
+```ruby
+subcommand_option_handling :normal
+```
+
+See https://github.com/davetron5000/gli/issues/96#issuecomment-27238249 for more info
+
+---
+
+
 Adding this creates some complexity and nuances to how your app behaves and how you declare your UI.  The design was intended to make obvious patterns simple, but have some flexibility for more complex UIs.
 
 ## Basics
