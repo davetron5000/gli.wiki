@@ -20,12 +20,12 @@ If you need some very sophisticated error reporting and message codes, peppering
 ```ruby
     class NoNetworkConnection < CustomExit
       def initialize
-        super(-4,"No network connection was available")
+        super("No network connection was available", -4)
       end
     end
     class BadInput < CustomExit
       def initialize(message)
-        super(-5,message)
+        super(message, -5)
       end
     end
 ```
