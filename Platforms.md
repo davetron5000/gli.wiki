@@ -9,6 +9,6 @@ Travis is currently building on
 - 1.8.7
 - ree
 - 2.0.0
-
-GLI should work on JRuby as well, although there is a problem with Travis where I cannot get the build working there.
+- 2.1.0
+- JRuby (though there is a problem building it on Travis)
 
