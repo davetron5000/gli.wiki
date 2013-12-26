@@ -2,7 +2,7 @@
 
 [![Build Status](https://secure.travis-ci.org/davetron5000/gli.png?branch=gli-2)](https://travis-ci.org/davetron5000/gli)
 
-Travis is currently building on 
+GLI is currently CI'ed on Travis, for the following platforms:
 
 - 1.9.2
 - 1.9.3
@@ -10,5 +10,8 @@ Travis is currently building on
 - ree
 - 2.0.0
 - 2.1.0
-- JRuby (though there is a problem building it on Travis)
+
+GLI should also work on these, however I have been unable to get Travis to build it:
+
+- JRuby
 
