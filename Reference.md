@@ -127,6 +127,8 @@ Describe the next flag, switch, or command you will declare.  This can be used a
 
 Declare a flag, which is a command line switch that takes an argument.  This takes either a symbol, String, or an array of symbols/Strings.  The first symbol decared is used in your program to determine the flag's value at runtime.  This can be used at the global level or inside a command block on the command object.
 
+See [[Declaring Flags and Switches]] for more detailed info.
+
 ## long_desc
 
 Provide a more lengthy description of the next flag, switch, or command you will declare.  This will appear in command line output for commands when you get help for a command.   Two newlines will be interpretted as a new paragraph in the output.  This can be used at the global level or inside a command block on the command object.
@@ -164,11 +166,17 @@ Use this (doesn't take arguments) to indicate that, when the user issues the com
 
 ## sort_help
 
-Use this to affect how the commands in the help are sorted.  By default, they are sorted by name, alphabetically.  By using `:manually`, they will be ordered based on the order declared
+Use this to affect how the commands in the help are sorted.  By default, they are sorted by name, alphabetically.  By using `:manually`, they will be ordered based on the order declared.  See [[Controlling help output]] for more info.
 
 ## switch
 
 Declare a switch, which is a command-line switch taking no argument that indicates a boolean "true" when specified on the command line.  This takes either a symbol, String or array of symbols/Strings.  The first symbol declared is used in your program to determine if the switch was set.  This can be used at the global level or inside a command block on the command object.
+
+See [[Declaring Flags and Switches]] for more detailed info.
+
+## synopsis_format
+
+Use this to control the command-line synopsis.  Useful if your app has a lot of flags and switches, `:compact` will show a generic, short synopsis, while `:full` (the default) will show all flags and switches for subcommands.  See [[Controlling help output]] for more info.
 
 ## version
 
@@ -176,4 +184,4 @@ Indicate the verison of your application/library.  This is used by the default `
 
 ## wrap_help_text
 
-By default, help text is wrapped to the size of the terminal.  If you'd like to format it yourself, use +:verbatim+, and if you'd like it always all on one line use +:one_line+
+By default, help text is wrapped to the size of the terminal.  If you'd like to format it yourself, use `:verbatim, and if you'd like it always all on one line use `:one_line`. See [[Controlling help output]] for more info.
