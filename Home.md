@@ -66,6 +66,8 @@ See [[Features]] for a longer list of GLI's features.  Also, see an [[Example]] 
 * [[Reference]] - List of all DSL methods for GLI
 * [[Subcommands]] - How to create subcommands
 * [[Controlling Help Output]] - More details on the various options available for controlling the output of the auto-generated help commands
+* [[Declaring flags and switches]] - more details on the options available for declaring flags and switches
+
 * [[Changelog]] - What's new in each version
 * [[Contributing|https://github.com/davetron5000/gli/blob/gli-2/CONTRIBUTING.md]] - How to contribute patches
 * [[Developing]] - How to set up your development environment for GLI
