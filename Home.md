@@ -12,11 +12,17 @@ Install if you need to:
 
 ## Use
 
-The simplest way to get started is to create a scaffold project
+The simplest way to get started is to create a scaffold project. For example, a command-suite app named "todo" that has the commands "list", "add" and "complete" is created with:
 
     > gli init todo list add complete
+
+A new `./todo` directory is created containing the app. View the basic output of the scaffold with:
+
     > cd todo
-    > bin/todo help
+    > bundle exec bin/todo help
+
+Which will output:
+
     NAME
         todo - Describe your application here
 
@@ -48,13 +54,13 @@ The simplest way to get started is to create a scaffold project
           -f arg - Describe a flag to list (default: default)
           -s     - Describe a switch to list
 
-As you can see, a lot of work has been done fore you, in terms of help output and command-line parsing.  This is the point of GLI.  All you need to do is fill in your app-specific logic
+As you can see, a lot of work has been done fore you, in terms of help output and command-line parsing.  This is the point of GLI.  All you need to do is fill in your app-specific logic.
 
-The scaffold project that was created in `./my_proj` comes with:
+The scaffold project that was created in `./todo` comes with:
 
-* executable in `./my_proj/bin/my_proj`.  This file demonstrates most of what you need to describe your command line interface.
-* an empty test in `./my_proj/test/test_nothing.rb` that can bootstrap your tests as well as a basic feature file in `features` that you can run via aruba to do BDD-style tests
-* a gemspec shell
+* executable in `./todo/bin/todo`.  This file demonstrates most of what you need to describe your command line interface.
+* an empty test in `./todo/test/default_test.rb` that can bootstrap your tests as well as a basic feature file in `features` that you can run via aruba to do BDD-style tests
+* a `./todo.gemspec` shell
 * a README shell
 * Rakefile that can generate RDoc, package your Gem, and run tests
 * A `Gemfile` suitable for use with Bundler to manage development-time dependencies
