@@ -41,6 +41,29 @@ rescue => ex
 end
 ```
 
+## Custom Error Handling
+
+If you want to skip GLI's "catch exceptions, print the message, and exit nonzero" behavior, you can by using the `on_error` [[hook|Hooks]].
+
+For example:
+
+```ruby
+on_error do |exception|
+  case exception
+  when NetworkProblem
+    $stderr.puts "Problem with the network: #{exception.message}"
+    false # skip GLI's error handling
+  when ArgumentError
+    $stderr.puts "Programmer made some mistake"
+    false # skip GLI's error handling
+  else
+    true # use GLI's default error handling
+  end
+end
+```
+
+If the block evaluates to `true`, GLI's error handling kicks in, but you can avoid that by having your block evaluate to `false`.
+
 ## Debugging installed GLI applications
 
 Unless you have overridden the `on_error` [[hook|Hooks]], GLI will not make the backtrace of any exceptions caught available.  To cause GLI to print it, set the environment variable 'GLI_DEBUG' to 'true'.  This is useful for debugging your application
