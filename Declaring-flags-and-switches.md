@@ -40,13 +40,35 @@ flag :environment, :must_match => { "production"  => :prod,
 # => --environment=test will fail
 # => --environment=development will work and options[:environment] will be :dev
 
+```
+#### Examples with accept
+
+The `accept` command is **global**. It should come before commands and flags. ([#219](https://github.com/davetron5000/gli/issues/219))
+
+```ruby
+
+# accepts are global
 accept Array do |value|
   value.split(/,/).map(&:strip)
 end
-flag :names, :desc => "list of names", :type => Array
-# --names=dave,amy,rudy returns ['dave','amy','rudy'] for options[:names]
-```
 
+accept(Hash) do |value|
+  result = {}
+  value.split(/,/).each do |pair|
+    k,v = pair.split(/:/)
+    result[k] = v
+  end
+  result
+end
+
+flag :names, :desc => "list of names", :type => Array
+# --names=dave,amy,rudy 
+# returns ['dave','amy','rudy'] for options[:names]
+
+flag :abbreviations, :desc => "Hash of abbreviations", :type => Hash
+# --abbreviations="a.m:Ante Meridian,e.g.:Exempli gratia" 
+# returns {"a.m"=>"Ante Meridian", "e.g."=>"Exempli gratia"} for options[:abbreviations]
+```
 ## Switches
 
 Switches take fewer options.
