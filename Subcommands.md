@@ -160,31 +160,13 @@ command :list do |c|
 end
 ```
 
-This would define separate sets of options for parent `list` and sub `list tasks` commands. Options are allowed to have same names (in either short or long version).
+This would define a separate sets of options for parent `list` and sub `list tasks` commands. Options are allowed to have same names (in either short or long version).
 
-### Before GLI 2.6
-In older GLI versions it wasn't possible to have option with a same name on parent and subcommand level. As a workaround, you could do this:
+This creates a slight issue as to how to access the value of each option.  In this example, how can the `action` for `list tasks` access the value for `:l`, given that `options[:l]` will return the value for the `:late` switch?
 
-```ruby
-desc "List things"
-command :list do |c|
-  c.desc "show long form output"
-  c.switch :long
+You can navigate a hierarchy of options by using the parent command's options.
 
-  c.switch :l
-
-  c.command :tasks do |tasks|
-    tasks.desc "Show only tasks that are late"
-    tasks.switch :late
-  end
-end
-```
-
-When the user executes `todo list tasks -l`, `options[:l]` will return true (however `options[:late]` would still be false).
-
-I realize this is less than ideal, so my suggestion would be update GLI to latest version.
-
-## Accessing parent command options
+## Accessing parent command's options
 
 In order to access options defined in parent command you can use ```GLI::Command::PARENT``` key:
 
@@ -205,3 +187,28 @@ command :list do |c|
   end
 end
 ```
+
+You can follows this all the way to the top, if you have deeply nested commands, e.g. `options[GLI::Command::PARENT][GLI::Command::PARENT][:foo]`
+
+### Before GLI 2.6
+
+In older GLI versions it wasn't possible to have option with a same name on parent and subcommand level. As a workaround, you could do this:
+
+```ruby
+desc "List things"
+command :list do |c|
+  c.desc "show long form output"
+  c.switch :long
+
+  c.switch :l
+
+  c.command :tasks do |tasks|
+    tasks.desc "Show only tasks that are late"
+    tasks.switch :late
+  end
+end
+```
+
+When the user executes `todo list tasks -l`, `options[:l]` will return true (however `options[:late]` would still be false).
+
+I realize this is less than ideal, so my suggestion would be update GLI to latest version.
