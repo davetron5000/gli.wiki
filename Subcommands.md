@@ -145,29 +145,7 @@ Both this, and the default command are necessary complexities of handling subcom
 
 ## Flags and Switches
 
-You may think that flags and switches are scoped to, and associated with, subcommands.  In a certain sense they are, but their implementation was not done this way.  In reality, all flags and switches of commands and subcommands are "owned" by the top level command. Issue [96] exists to correct this, which would eliminate the complexity I'll now describe.
-
-Suppose we have this code:
-
-```ruby
-desc "List things"
-command :list do |c|
-  c.desc "show long form output"
-  c.switch :long
-
-  c.command :tasks do |tasks|
-    tasks.desc "Show only tasks that are late"
-    tasks.switch :late
-  end
-
-  # ...
-
-end
-```
-
-When we get help for `list`, we'll see only one option available, `--long`.  When we get help for `list tasks`, we *won't* see the `--long` option but we will see the `--late` option.  This is how you would expect things to work.
-
-Suppose, however, that we want to give both switches a short-form option of `-l`:
+Since [GLI 2.6](https://github.com/davetron5000/gli/releases/tag/v2.6.0) flags and switches are scoped to, and associated with, subcommands. Suppose we have this code:
 
 ```ruby
 desc "List things"
@@ -179,15 +157,13 @@ command :list do |c|
     tasks.desc "Show only tasks that are late"
     tasks.switch [:l,:late]
   end
-
-  # ...
-
 end
 ```
 
-This would generate an exception with a message like "l has already been specified as a switch".  This is the implementation bleeding through.  Until [96] is addressed, this code is essentially not possible.
+This would define separate sets of options for parent `list` and sub `list tasks` commands. Options are allowed to have same names (in either short or long version).
 
-As a workaround, you could do this:
+### Before GLI 2.6
+In older GLI versions it wasn't possible to have option with a same name on parent and subcommand level. As a workaround, you could do this:
 
 ```ruby
 desc "List things"
@@ -201,17 +177,31 @@ command :list do |c|
     tasks.desc "Show only tasks that are late"
     tasks.switch :late
   end
-
-  # ...
-
 end
 ```
 
-When the user executes `todo list tasks -l`, `options[:l]` will return true (however `options[:late]` would still be false).  I realize this is less than ideal, so my suggestion would be to design your user interface to avoid this issue.
+When the user executes `todo list tasks -l`, `options[:l]` will return true (however `options[:late]` would still be false).
 
-In general, simple apps that have light nesting will not encounter this issue.
+I realize this is less than ideal, so my suggestion would be update GLI to latest version.
 
-If you'd like to help fix it, please read the thread in the issue, and then examine [gli_option_parser.rb][gli_option_parser] as a start.
+## Accessing parent command options
 
-[gli_option_parser]: https://github.com/davetron5000/gli/blob/gli-2/lib/gli/gli_option_parser.rb#L86
-[96]: https://github.com/davetron5000/gli/issues/96
+In order to access options defined in parent command you can use ```GLI::Command::PARENT``` key:
+
+```ruby
+desc "List things"
+command :list do |c|
+  c.desc "show long form output"
+  c.switch :long
+
+  c.command :tasks do |tasks|
+    tasks.desc "Show only tasks that are late"
+    tasks.switch :late
+    tasks.action do |global_options, options, args|
+      if options[GLI::Command::PARENT][:long]
+        # display tasks using long form output
+      end
+    end
+  end
+end
+```
