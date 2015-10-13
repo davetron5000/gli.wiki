@@ -51,4 +51,4 @@ Commands can be infinitely nested, e.g. to make a command like `git remote`.
 
 ## Arguments
 
-Arguments can be anything, and can be interpretted however you like, depending on the command.  There is currently no way to specify a required number of arguments in GLI.
+Arguments can be anything, and can be interpreted however you like, depending on the command.  There is currently no way to specify a required number of arguments in GLI.
