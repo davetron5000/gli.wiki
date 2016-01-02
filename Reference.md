@@ -74,7 +74,7 @@ SYNOPSIS
 
 ## config_file
 
-Name the configuration file for your applicaiton.  See [[Config]].
+Name the configuration file for your application.  See [[Config]].
 
 ## command
 
