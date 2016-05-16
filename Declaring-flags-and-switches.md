@@ -13,6 +13,7 @@ Flags are options that take an argument, e.g. `--format=xml`  There are a variet
   * If it's a `Regexp`, the argument must match that regexp or GLI will generate an error.
   * If it's an `Array`, the argument's value must be a member of that array.
   * If it's a `Hash`, the argument's value must be a key in that `Hash`, but the _value provided at runtime_ will be that key's _value_.
+- `:multiple` - if true, users can specify the flag multiple times on the command line, and this will be returned to your app as an `Array` of `String`.  If false, the last value of the flag on the command line is used.
 - `:required` - If true, this flag *must* be specified on the command-line.  Generally, you don't want to do this and insist on command-line arguments instead, howver if your app is complex enough, this may be useful.
 - `:type` - A class to which the string argument should be converted.  There are a limited number of conversions built-in, so this is most useful if you define your own using `accept` (see below)
 
