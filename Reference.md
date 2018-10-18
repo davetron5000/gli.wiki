@@ -123,6 +123,17 @@ Means that, by default `verbose` is on, but the user can turn it off via `--no-v
 
 Describe the next flag, switch, or command you will declare.  This can be used at the global level or inside a command block on the command object.
 
+## example
+
+Used to provide an example command-line invocation that will show up in help docs.
+
+```ruby
+command :list do |c|
+  c.example "todo list", desc: "List all tasks"
+  c.example "todo list --wip", desc: "List all tasks in progress"
+end
+```
+
 ## flag
 
 Declare a flag, which is a command line switch that takes an argument.  This takes either a symbol, String, or an array of symbols/Strings.  The first symbol decared is used in your program to determine the flag's value at runtime.  This can be used at the global level or inside a command block on the command object.
