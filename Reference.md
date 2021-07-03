@@ -195,4 +195,4 @@ Indicate the verison of your application/library.  This is used by the default `
 
 ## wrap_help_text
 
-By default, help text is wrapped to the size of the terminal.  If you'd like to format it yourself, use `:verbatim, and if you'd like it always all on one line use `:one_line`. See [[Controlling help output]] for more info.
+By default, help text is wrapped to the size of the terminal.  If you'd like to format it yourself, use `:verbatim`, and if you'd like it always all on one line use `:one_line`. See [[Controlling help output]] for more info.
