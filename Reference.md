@@ -71,11 +71,6 @@ SYNOPSIS
     my_app new [task_name][, task_name]*
 ```
 
-
-## config_file
-
-Name the configuration file for your application.  See [[Config]].
-
 ## command
 
 Declare a command or [[Subcommands]].  There are generally two forms:
@@ -86,6 +81,27 @@ Declare a command or [[Subcommands]].  There are generally two forms:
 ## commands_from
 
 Specify a path from which any `.rb` file should be `require`ed, as a means to put commands in a separate files.  This could also be used as a plugin mechanism.  When the path is an absolute path, `*.rb` files are required from this path.  When the path is relative, files are found relative to the `LOAD_PATH`.  The first form is useful for runtime plugin support.  The second is useful for organizing your app's commands into various files.
+
+## command_missing
+
+Similar to Ruby's `method_missing` this is another way to extend your CLI app with plugins akin to `commands_from`.  This works best if you don't know the commands until you've parsed the command line.
+
+
+```ruby
+command_missing do |command_name, global_options|
+  if command_name =~ /^custom:(.*)/ 
+    command command_name do |c|
+      c.action do |g,o,a|
+        # your code here
+      end
+    end
+  end
+end
+```
+
+## config_file
+
+Name the configuration file for your application.  See [[Config]].
 
 ## default_command
 
