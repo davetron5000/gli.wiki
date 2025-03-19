@@ -8,7 +8,7 @@ GLI will exit zero if no exception was raised.  GLI will exit nonzero as follows
 ## Custom Exit Codes
 
 If you need to exit but don't have an exception to raise, you can use either `exit_now!` or `help_now!`.  `exit_now!` with raise
-a `CustomExit` for you with the mesage and optional exit status.
+a `CustomExit` for you with the message and optional exit status.
 
 `help_now!` will do the same, but will also redisplay the help for the command the user attempted to execute.  This is useful for
 sanity-checking command-line arguments.
